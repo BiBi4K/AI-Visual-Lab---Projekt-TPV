@@ -8,6 +8,7 @@
     <script src="/static/app.js" defer></script>
     <script src="/static/knn.js" defer></script>
     <script src="/static/gradient.js" defer></script>
+    <script src="/static/nn.js" defer></script>
   </head>
   <body>
     <header>
@@ -17,6 +18,7 @@
         <a href="#kmeans">K-Means</a>
         <a href="#knn">KNN</a>
         <a href="#gradient">Gradient Descent</a>
+        <a href="#nn">Sieć Neuronowa</a>
       </nav>
       <span class="badge">PROJEKT TPV</span>
     </header>
@@ -45,6 +47,12 @@
             <span class="number">03 / OPTYMALIZACJA</span>
             <h2>Gradient Descent</h2>
             <p>Prześledź drogę do minimum funkcji i porównaj optymalizatory.</p>
+            <b>Otwórz laboratorium →</b>
+          </a>
+          <a class="card active" href="#nn">
+            <span class="number">04 / SIECI NEURONOWE</span>
+            <h2>Sieć Neuronowa <span>↗</span></h2>
+            <p>Zaprojektuj architekturę MLP, dobierz cechy wejściowe i zobacz wagi oraz granicę decyzyjną na żywo.</p>
             <b>Otwórz laboratorium →</b>
           </a>
         </div>
@@ -229,6 +237,7 @@
           </div>
         </div>
       </section>
+      {% include "nn.html" %}
       <p id="status" role="status" aria-live="polite"></p>
     </main>
     <footer>AI VISUAL LAB <span>Eksperymentuj. Obserwuj. Zrozum.</span></footer>

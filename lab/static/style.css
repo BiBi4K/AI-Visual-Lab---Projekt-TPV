@@ -450,3 +450,28 @@ footer {
 #knn table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: right; }
 #knn th, #knn td { padding: 7px; border-bottom: 1px solid var(--line); }
 #knn th { position: sticky; top: 0; background: white; }
+
+#nn aside { align-self: start; }
+#nn aside details { border-bottom: 1px solid var(--line); margin-bottom: 16px; }
+#nn aside summary { padding-bottom: 14px; font-weight: 600; cursor: pointer; }
+#nn .nn-presets { display: grid; grid-template-columns: 1fr; gap: 6px; margin-bottom: 12px; }
+#nn .nn-presets button { font-size: 12px; padding: 7px 10px; text-align: left; }
+#nn .nn-features { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 14px; }
+#nn .nn-chip { display: inline-flex; align-items: center; gap: 5px; margin: 0; padding: 5px 9px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; background: #f8fafb; cursor: pointer; }
+#nn .nn-chip input { width: auto; margin: 0; }
+#nn .nn-layers-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; font-size: 13px; }
+#nn .nn-mini-btns { display: flex; gap: 6px; }
+#nn .nn-mini-btns button { width: auto; padding: 4px 8px; font-size: 12px; }
+#nn .nn-layers-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+#nn .nn-layer-row { display: flex; align-items: center; justify-content: space-between; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: #f8fafb; font-size: 13px; }
+#nn .nn-layer-row .nn-layer-ctrl { display: flex; align-items: center; gap: 6px; }
+#nn .nn-layer-row button { width: 26px; height: 26px; padding: 0; font-weight: 700; line-height: 1; }
+#nn .nn-top-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; }
+#nn-graph { width: 100%; height: 360px; display: block; }
+#nn-boundary { width: 100%; height: 360px; display: block; cursor: crosshair; touch-action: none; }
+#nn-loss { width: 100%; height: 220px; display: block; }
+#nn .nn-pos { color: #087e70; font-weight: 700; }
+#nn .nn-neg { color: #d57526; font-weight: 700; }
+@media(max-width:1100px) {
+  #nn .nn-top-grid { grid-template-columns: 1fr; }
+}

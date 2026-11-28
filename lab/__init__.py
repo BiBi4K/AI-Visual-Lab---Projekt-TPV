@@ -48,6 +48,18 @@ def create_app():
         keys = ("n", "noise", "seed", "mode", "learning_rate", "max_iterations", "beta", "compare")
         return jsonify(gradient_descent(**{key: body[key] for key in keys if key in body}))
 
+    @app.post("/api/nn/generate")
+    def nn_dataset():
+        from .algorithms.neural_network import generate_nn_dataset
+        body = payload()
+        keys = ("dataset", "n_samples", "noise", "seed")
+        return jsonify(generate_nn_dataset(**{key: body[key] for key in keys if key in body}))
+
+    @app.post("/api/nn/train")
+    def run_nn():
+        from .algorithms.neural_network import train_network
+        return jsonify(train_network(payload()))
+
     @app.errorhandler(ValueError)
     @app.errorhandler(BadRequest)
     def invalid_input(error):

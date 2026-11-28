@@ -1,0 +1,173 @@
+<section id="nn" class="page" hidden>
+  <p class="eyebrow">04 / SIECI NEURONOWE</p>
+  <div class="title-row">
+    <div>
+      <h1>Sieć Neuronowa<span class="dot">.</span></h1>
+      <p class="lead">Zaprojektuj własną architekturę MLP, dobierz cechy wejściowe i obserwuj na żywo propagację wsteczną oraz kształtowanie granicy decyzyjnej.</p>
+    </div>
+    <span class="badge">PYTHON + NUMPY MLP</span>
+  </div>
+  <div class="workspace">
+    <aside class="panel">
+      <details open>
+        <summary>Szybkie presety</summary>
+        <div class="nn-presets">
+          <button type="button" data-nn-preset="perceptron">Perceptron (0 warstw)</button>
+          <button type="button" data-nn-preset="xor">Klasyczny XOR (4–4)</button>
+          <button type="button" data-nn-preset="circle">Okręgi (6–4)</button>
+          <button type="button" data-nn-preset="spiral">Głęboka spirala (8–8–6)</button>
+        </div>
+      </details>
+
+      <details open>
+        <summary>Architektura sieci</summary>
+        <p class="hint">Wybierz cechy wejściowe:</p>
+        <div class="nn-features" id="nn-features">
+          <label class="nn-chip"><input type="checkbox" value="x1" checked><span>x₁</span></label>
+          <label class="nn-chip"><input type="checkbox" value="x2" checked><span>x₂</span></label>
+          <label class="nn-chip"><input type="checkbox" value="x1_sq"><span>x₁²</span></label>
+          <label class="nn-chip"><input type="checkbox" value="x2_sq"><span>x₂²</span></label>
+          <label class="nn-chip"><input type="checkbox" value="x1_x2"><span>x₁·x₂</span></label>
+          <label class="nn-chip"><input type="checkbox" value="sin_x1"><span>sin(x₁)</span></label>
+          <label class="nn-chip"><input type="checkbox" value="sin_x2"><span>sin(x₂)</span></label>
+        </div>
+        <div class="nn-layers-head">
+          <span>Warstwy ukryte (<strong id="nn-layer-count">2</strong>/4)</span>
+          <div class="nn-mini-btns">
+            <button type="button" id="nn-add-layer" title="Dodaj warstwę ukrytą">+ Warstwa</button>
+            <button type="button" id="nn-remove-layer" title="Usuń ostatnią warstwę">− Usuń</button>
+          </div>
+        </div>
+        <div id="nn-layers-list" class="nn-layers-list"></div>
+        <p id="nn-arch-summary" class="hint"></p>
+      </details>
+
+      <details open>
+        <summary>Hiperparametry uczenia</summary>
+        <label>
+          Funkcja aktywacji
+          <select id="nn-activation">
+            <option value="tanh" selected>Tanh</option>
+            <option value="relu">ReLU</option>
+            <option value="leaky_relu">Leaky ReLU</option>
+            <option value="sigmoid">Sigmoid</option>
+          </select>
+        </label>
+        <label>
+          Optymalizator
+          <select id="nn-optimizer">
+            <option value="adam" selected>Adam</option>
+            <option value="momentum">Momentum (β = 0.9)</option>
+            <option value="sgd">SGD</option>
+          </select>
+        </label>
+        <label>
+          Learning rate
+          <input id="nn-lr" type="number" min="0.001" max="2" step="any" value="0.05">
+        </label>
+        <label>
+          Regularyzacja L2
+          <input id="nn-l2" type="number" min="0" max="0.1" step="0.001" value="0">
+        </label>
+        <label>
+          Liczba epok
+          <input id="nn-epochs" type="number" min="10" max="400" step="10" value="150">
+        </label>
+        <label>
+          Tempo animacji
+          <input id="nn-speed" type="range" min="60" max="600" step="30" value="180">
+        </label>
+      </details>
+
+      <details open>
+        <summary>Dane treningowe</summary>
+        <label>
+          Wzorzec danych
+          <select id="nn-dataset">
+            <option value="xor" selected>XOR (4 ćwiartki)</option>
+            <option value="circle">Koncentryczne okręgi</option>
+            <option value="moons">Dwa półksiężyce</option>
+            <option value="spiral">Podwójna spirala</option>
+          </select>
+        </label>
+        <label>
+          Liczba punktów
+          <input id="nn-samples" type="number" min="20" max="600" step="10" value="200">
+        </label>
+        <label>
+          Szum
+          <input id="nn-noise" type="number" min="0" max="0.5" step="0.02" value="0.12">
+        </label>
+        <label>
+          Seed
+          <input id="nn-seed" type="number" min="0" max="4294967295" value="42">
+        </label>
+        <button type="button" id="nn-generate" class="primary">Wygeneruj dane</button>
+      </details>
+    </aside>
+
+    <div class="lab-main">
+      <div class="nn-top-grid">
+        <div class="panel">
+          <div class="plot-heading">
+            <h2>Schemat sieci i wagi na żywo</h2>
+            <span id="nn-probe-info" class="hint">Najedź na wykres, aby podejrzeć aktywacje</span>
+          </div>
+          <canvas id="nn-graph" aria-label="Schemat architektury sieci neuronowej z wagami i aktywacjami"></canvas>
+          <p class="hint">
+            Kolor linii oznacza znak wagi (<span class="nn-pos">■ dodatnia</span>, <span class="nn-neg">■ ujemna</span>), grubość — jej wartość bezwzględną. Wewnątrz neuronu wyświetlany jest bias lub aktywacja dla wskazanego punktu.
+          </p>
+        </div>
+
+        <div class="panel">
+          <div class="plot-heading">
+            <h2>Granica decyzyjna <span id="nn-count"></span></h2>
+            <select id="nn-edit-mode" aria-label="Tryb interakcji z wykresem">
+              <option value="inspect">Najedź / kliknij: inspekcja</option>
+              <option value="add1">Kliknij: dodaj klasę 1 (turkus)</option>
+              <option value="add0">Kliknij: dodaj klasę 0 (pomarańcz)</option>
+              <option value="remove">Kliknij: usuń punkt</option>
+            </select>
+          </div>
+          <canvas id="nn-boundary" aria-label="Mapa prawdopodobieństwa i granica decyzyjna sieci neuronowej"></canvas>
+          <p class="hint">
+            ● Klasa 1 · ■ Klasa 0 · biała linia to granica decyzyjna p = 0.5. Edycja punktów resetuje trening.
+          </p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="controls">
+          <button type="button" id="nn-play" class="primary">▶ Trenuj / Odtwórz</button>
+          <button type="button" id="nn-pause">Ⅱ Pauza</button>
+          <button type="button" id="nn-step">Krok →</button>
+          <button type="button" id="nn-reset">↺ Reset</button>
+        </div>
+        <label>
+          Epoka <span id="nn-epoch-label">0</span>
+          <input id="nn-timeline" type="range" min="0" max="0" value="0">
+        </label>
+        <p id="nn-metrics" class="metrics" role="status" aria-live="polite"></p>
+        <p id="nn-status" class="hint" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="panel">
+        <h2>Historia uczenia: Strata (BCE) i Dokładność</h2>
+        <canvas id="nn-loss" aria-label="Wykres funkcji straty BCE oraz dokładności klasyfikacji"></canvas>
+      </div>
+
+      <details class="panel" open>
+        <summary>Jak działa sieć neuronowa (MLP)?</summary>
+        <p>
+          Wielowarstwowy perceptron (MLP) przetwarza wybrane cechy wejściowe przez kolejne warstwy neuronów. Każdy neuron liczy sumę ważoną wejść powiększoną o <strong>bias</strong>, a następnie przepuszcza wynik przez nieliniową <strong>funkcję aktywacji</strong> (np. Tanh lub ReLU). Warstwa wyjściowa używa funkcji <em>sigmoid</em>, zwracając prawdopodobieństwo przynależności do klasy 1.
+        </p>
+        <p>
+          Podczas uczenia algorytm <strong>propagacji wstecznej (backpropagation)</strong> wyznacza gradient binarnej entropii krzyżowej (BCE) względem każdej wagi i biasu, a wybrany optymalizator (Adam, Momentum lub SGD) aktualizuje parametry tak, aby zmniejszyć błąd.
+        </p>
+        <p>
+          <strong>Eksperyment:</strong> spróbuj rozwiązać problem <em>XOR</em> bez warstw ukrytych (0 warstw) — sieć liniowa osiągnie ok. 50% dokładności. Następnie dodaj warstwę ukrytą (np. 4 neurony) <em>lub</em> włącz cechę <code>x₁·x₂</code> i zobacz, jak zmienia się granica decyzyjna!
+        </p>
+      </details>
+    </div>
+  </div>
+</section>
