@@ -127,7 +127,7 @@ $('export').onclick=()=>guarded(()=>{validatePoints(points);const url=URL.create
 $('import').onclick=()=>$('file').click();
 $('file').onchange=()=>guarded(async()=>{try{const file=$('file').files[0];if(!file)return;if(file.size>512*1024)throw Error('Plik przekracza limit 512 KB.');const data=JSON.parse(await file.text());points=validatePoints(data.points).map(p=>[...p]);invalidate();notify('Zaimportowano zbiór.');}finally{$('file').value='';}});
 function route() {
-  pause();const page=['home','kmeans','knn','gradient'].includes(location.hash.slice(1))?location.hash.slice(1):'home';
+  pause();const page=['home','kmeans','knn','gradient','evolution'].includes(location.hash.slice(1))?location.hash.slice(1):'home';
   document.querySelectorAll('.page').forEach(p=>p.hidden=p.id!==page);
   document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('selected',a.hash==='#'+page));draw();
 }
