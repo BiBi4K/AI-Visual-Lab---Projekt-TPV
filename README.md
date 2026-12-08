@@ -26,6 +26,14 @@ Aplikacja uruchamia serwer produkcyjny Waitress. Otwórz http://127.0.0.1:5000. 
 
 KNN jest dostępny z menu i pod adresem `/#knn`. Gradient Descent jest zintegrowany z aplikacją na podstawie istniejącego notebooka. Hosting publiczny wymaga wdrożenia we własnym koncie; repozytorium zawiera instrukcję, nie aktywną usługę.
 
+## Image Evolution
+
+Otwórz moduł **Image Evolution** w menu lub przejdź do `/#evolution`. Wybierz fotografię z listy albo kliknij **Wczytaj własne zdjęcie**. Przycisk **Uruchom** rozpoczyna ewolucję, **Pauza** zatrzymuje obliczenia, a **Od początku** losuje nowy układ. Oba obrazy są widoczne obok siebie. Własne pliki są przetwarzane lokalnie w przeglądarce.
+
+Aby dodać zdjęcia do biblioteki, skopiuj pliki JPG, JPEG, PNG lub WebP bezpośrednio do katalogu `lab/static/evolution/photos/`, np. `lab/static/evolution/photos/Tatry-zima.jpg`, i odśwież stronę. Nazwa pliku stanie się etykietą („Tatry zima”). Funkcja `index()` w `lab/__init__.py` odczytuje katalog przy otwarciu strony, więc nowe zdjęcia pojawią się automatycznie.
+
+Dołączone fotografie Eileen Collins (NASA) oraz startu Falcon 9 (SpaceX) pochodzą ze [zbioru przykładowych obrazów scikit-image](https://scikit-image.org/docs/stable/api/skimage.data.html).
+
 ## Architektura
 
 ```text

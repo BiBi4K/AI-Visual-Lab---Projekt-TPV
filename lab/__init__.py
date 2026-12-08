@@ -1,4 +1,6 @@
 """Application factory and API endpoints."""
+from pathlib import Path
+
 from .algorithms.gradient_descent import gradient_descent
 from .algorithms.kmeans import kmeans
 from .datasets import generate
@@ -13,7 +15,13 @@ def create_app():
 
     @app.get("/")
     def index():
-        return render_template("index.html")
+        photo_dir = Path(app.static_folder) / "evolution" / "photos"
+        photos = sorted(
+            (path for path in photo_dir.glob("*") if path.is_file()
+             and path.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp"}),
+            key=lambda path: path.name.casefold(),
+        )
+        return render_template("index.html", evolution_photos=photos)
 
     def payload():
         body = request.get_json(silent=True)

@@ -1,0 +1,45 @@
+<section id="evolution" class="page" hidden>
+  <h1>Image Evolution<span class="dot">.</span></h1>
+  <p class="lead">Wybierz zdjęcie i obserwuj, jak z losowo rozmieszczonych trójkątów wyłania się obraz.</p>
+  <div class="panel evo-studio">
+    <div class="evo-sources">
+      <label for="evo-library">Biblioteka zdjęć
+        <select id="evo-library">
+          <option value="">Wybierz zdjęcie</option>
+          {% for photo in evolution_photos %}
+          <option value="{{ url_for('static', filename='evolution/photos/' ~ photo.name) }}">{{ photo.stem | replace('-', ' ') | replace('_', ' ') }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <button id="evo-upload">Wczytaj własne zdjęcie</button>
+      <input id="evo-file" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" hidden>
+    </div>
+    <div class="evo-pair">
+      <figure>
+        <figcaption>Fotografia <span id="evo-name"></span></figcaption>
+        <div class="evo-frame"><img id="evo-photo" alt="" hidden></div>
+      </figure>
+      <figure>
+        <figcaption>Obraz z wielokątów</figcaption>
+        <div class="evo-frame"><canvas id="evo-canvas" aria-label="Najlepsze uzyskane przybliżenie fotografii" hidden></canvas></div>
+      </figure>
+    </div>
+    <div class="evo-playback">
+      <div class="controls">
+        <button id="evo-play" class="primary" disabled>Uruchom</button>
+        <button id="evo-reset" disabled>Od początku</button>
+      </div>
+      <dl class="evo-readings">
+        <div><dt>Pokolenie</dt><dd id="evo-generation">—</dd></div>
+        <div><dt>Trójkąty</dt><dd id="evo-count">—</dd></div>
+        <div><dt>Błąd RGB (RMSE)</dt><dd id="evo-error">—</dd></div>
+      </dl>
+    </div>
+    <p id="evo-status" role="status">Wybierz fotografię lub wczytaj plik JPG, PNG albo WebP.</p>
+  </div>
+  <details class="panel evo-explanation">
+    <summary>Jak powstaje obraz?</summary>
+    <p>Na początku trójkąty mają losowe położenia i kolory z palety zdjęcia. W każdym pokoleniu algorytm próbuje dodać trójkąt lub zmienić wierzchołek trójkąta z bieżącej warstwy. Dobiera kolor do pikseli pod jego powierzchnią i zachowuje zmianę, jeśli zmniejsza ona błąd obrazu.</p>
+    <p>Błąd RGB to pierwiastek ze średniego kwadratu różnic między kanałami kolorów na pomniejszonej fotografii i obrazie z trójkątów. Wartość 0 oznacza idealne dopasowanie na tej siatce. Własne zdjęcia są przetwarzane w przeglądarce.</p>
+  </details>
+</section>

@@ -8,6 +8,8 @@
     <script src="/static/app.js" defer></script>
     <script src="/static/knn.js" defer></script>
     <script src="/static/gradient.js" defer></script>
+    <script src="/static/evolution/painting.js" defer></script>
+    <script src="/static/evolution/view.js" defer></script>
   </head>
   <body>
     <header>
@@ -17,6 +19,7 @@
         <a href="#kmeans">K-Means</a>
         <a href="#knn">KNN</a>
         <a href="#gradient">Gradient Descent</a>
+        <a href="#evolution">Image Evolution</a>
       </nav>
       <span class="badge">PROJEKT TPV</span>
     </header>
@@ -45,6 +48,12 @@
             <span class="number">03 / OPTYMALIZACJA</span>
             <h2>Gradient Descent</h2>
             <p>Prześledź drogę do minimum funkcji i porównaj optymalizatory.</p>
+            <b>Otwórz laboratorium →</b>
+          </a>
+          <a class="card active" href="#evolution">
+            <span class="number">04 / EWOLUCJA OBRAZU</span>
+            <h2>Image Evolution</h2>
+            <p>Zobacz, jak kolorowe trójkąty stopniowo odtwarzają wybraną fotografię.</p>
             <b>Otwórz laboratorium →</b>
           </a>
         </div>
@@ -180,6 +189,7 @@
         </div>
       </section>
       {% include "knn.html" %}
+      {% include "evolution.html" %}
       <section id="gradient" class="page" hidden>
         <p class="eyebrow">03 / OPTYMALIZACJA</p>
         <h1>Gradient Descent<span class="dot">.</span></h1>
